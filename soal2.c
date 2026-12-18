@@ -1,63 +1,63 @@
 #include <stdio.h>
 
 int main() {
-    // --- Variabel untuk menyimpan input dan biaya ---
-    int jumlah_komputer, jumlah_peripheral = 0;
-    int jam_servis;
-    char antar_jemput; // 'y' untuk ya, 'n' untuk tidak
+    // --- Variables for input and costs ---
+    int computer_count, peripheral_count = 0;
+    int service_hour;
+    char self_delivery; // 'y' for yes, 'n' for no
 
     double base_fee = 0;
     double additional_fee = 0;
-    double total_biaya = 0;
+    double total_cost = 0;
 
-    // --- Mengumpulkan Input dari Pengguna ---
-    printf("--- Kalkulator Biaya Servis Komputer ---\n");
-    printf("Masukkan jumlah komputer: ");
-    scanf("%d", &jumlah_komputer);
+    // --- Collect input from the user ---
+    printf("--- Computer Service Cost Calculator ---\n");
+    printf("Enter the number of computers: ");
+    scanf("%d", &computer_count);
 
-    // Hanya tanya jumlah peripheral jika komputer 3 atau lebih
-    if (jumlah_komputer >= 3) {
-        printf("Masukkan jumlah peripheral (keyboard, mouse, dll.): ");
-        scanf("%d", &jumlah_peripheral);
+    // Only ask for peripherals when there are 3 or more computers
+    if (computer_count >= 3) {
+        printf("Enter the number of peripherals (keyboard, mouse, etc.): ");
+        scanf("%d", &peripheral_count);
     }
 
-    printf("Masukkan jam servis (format 24 jam, misal: 14 untuk jam 2 siang): ");
-    scanf("%d", &jam_servis);
+    printf("Enter the service hour (24-hour format, e.g. 14 for 2 PM): ");
+    scanf("%d", &service_hour);
 
-    printf("Apakah pelanggan bersedia antar-jemput sendiri? (y/n): ");
-    scanf(" %c", &antar_jemput); // Spasi sebelum %c untuk menghindari masalah buffer
+    printf("Will the customer drop off and pick up the items themselves? (y/n): ");
+    scanf(" %c", &self_delivery); // Space before %c avoids leftover newline in the buffer
 
-    // --- Langkah 1: Tentukan Biaya Dasar dan Tambahan ---
-    if (jumlah_komputer >= 1 && jumlah_komputer <= 2) {
+    // --- Step 1: Determine base and additional fees ---
+    if (computer_count >= 1 && computer_count <= 2) {
         base_fee = 50;
         additional_fee = 0;
-    } else if (jumlah_komputer >= 3 && jumlah_komputer <= 10) {
+    } else if (computer_count >= 3 && computer_count <= 10) {
         base_fee = 100;
-        additional_fee = 10 * jumlah_peripheral;
-    } else if (jumlah_komputer > 10) {
+        additional_fee = 10 * peripheral_count;
+    } else if (computer_count > 10) {
         base_fee = 500;
-        additional_fee = 10 * jumlah_peripheral;
+        additional_fee = 10 * peripheral_count;
     }
 
-    // --- Langkah 2: Sesuaikan Biaya Dasar Berdasarkan Jam Servis ---
-    // Asumsi jam kerja adalah 09:00 - 17:00
-    if (jam_servis < 9 || jam_servis > 17) {
-        printf("\n-> Biaya dasar digandakan karena di luar jam kerja.\n");
+    // --- Step 2: Adjust the base fee by service hour ---
+    // Working hours are assumed to be 09:00 - 17:00
+    if (service_hour < 9 || service_hour > 17) {
+        printf("\n-> Base fee doubled because the service is outside working hours.\n");
         base_fee = base_fee * 2;
     }
 
-    // --- Langkah 3: Hitung Total Biaya Sementara ---
-    total_biaya = base_fee + additional_fee;
+    // --- Step 3: Compute the subtotal ---
+    total_cost = base_fee + additional_fee;
 
-    // --- Langkah 4: Berikan Diskon Antar-Jemput ---
-    if (antar_jemput == 'y' || antar_jemput == 'Y') {
-        printf("-> Total biaya dipotong setengah karena antar-jemput mandiri.\n");
-        total_biaya = total_biaya / 2;
+    // --- Step 4: Apply the self drop-off discount ---
+    if (self_delivery == 'y' || self_delivery == 'Y') {
+        printf("-> Total cost halved for self drop-off and pick-up.\n");
+        total_cost = total_cost / 2;
     }
 
-    // --- Menampilkan Hasil Akhir ---
+    // --- Show the final result ---
     printf("\n------------------------------------------\n");
-    printf("Total Biaya Servis Akhir: $%.2f\n", total_biaya);
+    printf("Final Total Service Cost: $%.2f\n", total_cost);
     printf("------------------------------------------\n");
 
     return 0;
