@@ -1,52 +1,52 @@
 #include <stdio.h>
 
-// Konstanta yang didefinisikan dalam PSPEC
-#define JAM_KERJA_NORMAL 40
-#define FAKTOR_LEMBUR 1.5
+// Constants defined in the PSPEC
+#define NORMAL_WORK_HOURS 40
+#define OVERTIME_FACTOR 1.5
 
 /*
- * Fungsi ini adalah implementasi langsung dari PSPEC-01.
- * Input: jam_kerja, tarif_per_jam
- * Output: total_gaji
+ * Direct implementation of PSPEC-01.
+ * Input: hours_worked, hourly_rate
+ * Output: total_pay
  */
-double hitungGaji(int jam_kerja, double tarif_per_jam) {
-    double total_gaji = 0;
+double calculatePay(int hours_worked, double hourly_rate) {
+    double total_pay = 0;
 
-    // Logika utama sesuai PSPEC (Langkah 4-6)
-    if (jam_kerja > JAM_KERJA_NORMAL) {
-        // Jika ada lembur (overtime)
-        double gaji_normal = JAM_KERJA_NORMAL * tarif_per_jam;
-        int jam_lembur = jam_kerja - JAM_KERJA_NORMAL;
-        double tarif_lembur = tarif_per_jam * FAKTOR_LEMBUR;
-        double gaji_lembur = jam_lembur * tarif_lembur;
+    // Main logic per the PSPEC (steps 4-6)
+    if (hours_worked > NORMAL_WORK_HOURS) {
+        // With overtime
+        double regular_pay = NORMAL_WORK_HOURS * hourly_rate;
+        int overtime_hours = hours_worked - NORMAL_WORK_HOURS;
+        double overtime_rate = hourly_rate * OVERTIME_FACTOR;
+        double overtime_pay = overtime_hours * overtime_rate;
         
-        total_gaji = gaji_normal + gaji_lembur;
+        total_pay = regular_pay + overtime_pay;
     } else {
-        // Jika tidak ada lembur
-        total_gaji = jam_kerja * tarif_per_jam;
+        // No overtime
+        total_pay = hours_worked * hourly_rate;
     }
 
-    return total_gaji;
+    return total_pay;
 }
 
 int main() {
-    // Variabel untuk menampung input dari pengguna
-    int jam_kerja_input;
-    double tarif_per_jam_input;
+    // Variables for user input
+    int hours_input;
+    double hourly_rate_input;
 
-    // Meminta input dari pengguna (Langkah 3 PSPEC)
-    printf("--- Kalkulator Gaji Mingguan Karyawan ---\n");
-    printf("Masukkan total jam kerja seminggu: ");
-    scanf("%d", &jam_kerja_input);
-    printf("Masukkan tarif per jam ($): ");
-    scanf("%lf", &tarif_per_jam_input);
+    // Ask the user for input (PSPEC step 3)
+    printf("--- Weekly Employee Pay Calculator ---\n");
+    printf("Enter total hours worked this week: ");
+    scanf("%d", &hours_input);
+    printf("Enter hourly rate ($): ");
+    scanf("%lf", &hourly_rate_input);
 
-    // Memanggil fungsi yang mengimplementasikan PSPEC
-    double gaji_final = hitungGaji(jam_kerja_input, tarif_per_jam_input);
+    // Call the function that implements the PSPEC
+    double final_pay = calculatePay(hours_input, hourly_rate_input);
 
-    // Menampilkan output ke pengguna (Langkah 7 PSPEC)
+    // Show the output to the user (PSPEC step 7)
     printf("\n---------------------------------------\n");
-    printf("Total Gaji Mingguan Anda: $%.2f\n", gaji_final);
+    printf("Your Total Weekly Pay: $%.2f\n", final_pay);
     printf("---------------------------------------\n");
 
     return 0;
